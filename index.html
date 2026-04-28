@@ -32,7 +32,7 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 1rem;
     }
@@ -47,6 +47,9 @@
       padding: 1rem;
       background: #181818;
       border-radius: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
     .spacer { flex: 1; }
@@ -66,12 +69,12 @@
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: #4a9eff;
-      color: #fff;
+    .btn-secondary {
+      background: #2a2a2a;
+      color: #e0e0e0;
     }
 
-    .btn-primary:hover:not(:disabled) { background: #3a8eef; }
+    .btn-secondary:hover:not(:disabled) { background: #333; }
 
     .btn-danger {
       background: #333;
@@ -153,12 +156,52 @@
       margin-top: .3rem;
     }
 
-    /* Image info bar */
-    .info-bar {
+    /* Image cards list */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .image-card {
+      background: #181818;
+      border: 1px solid #333;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-header {
       display: flex;
       flex-wrap: wrap;
-      gap: .4rem;
-      margin-bottom: 1rem;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem;
+      background: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .name-input {
+      flex: 1 1 240px;
+      min-width: 180px;
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      color: #fff;
+      padding: .5rem .7rem;
+      border-radius: 6px;
+      font-size: .95rem;
+      font-weight: 500;
+      transition: border-color .15s;
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: #4a9eff;
+    }
+
+    .card-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
     }
 
     .info-pill {
@@ -169,33 +212,79 @@
       border: 1px solid #333;
       border-radius: 6px;
       padding: .2rem .5rem;
-      font-size: .75rem;
+      font-size: .72rem;
       font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
     }
 
-    .info-pill .pill-label {
-      color: #888;
+    .info-pill .pill-label { color: #888; }
+    .info-pill .pill-value { color: #4a9eff; font-weight: 600; }
+
+    .card-actions {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
     }
 
-    .info-pill .pill-value {
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid #333;
+      color: #888;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .icon-btn:hover {
+      background: #2a2a2a;
+      color: #e0e0e0;
+    }
+
+    .icon-btn.danger:hover {
+      background: rgba(229, 85, 85, .15);
+      color: #e55;
+      border-color: #5a2a2a;
+    }
+
+    .apply-all-btn {
+      padding: .45rem .8rem;
+      background: #1f2c3d;
       color: #4a9eff;
-      font-weight: 600;
+      border: 1px solid #2a3e5a;
+      border-radius: 6px;
+      font-size: .8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+
+    .apply-all-btn:hover:not(:disabled) {
+      background: #243549;
+      border-color: #4a9eff;
+    }
+
+    .apply-all-btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
     }
 
     /* Settings panel */
     .settings-panel {
-      padding: 1rem;
-      background: #181818;
-      border: 1px solid #333;
-      border-radius: 10px;
-      margin-bottom: 1rem;
+      padding: .8rem 1rem;
+      background: #161616;
+      border-bottom: 1px solid #2a2a2a;
     }
 
     .settings-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
+      gap: .8rem;
     }
 
     .settings-field {
@@ -205,7 +294,7 @@
     }
 
     .settings-field label {
-      font-size: .7rem;
+      font-size: .68rem;
       color: #888;
       text-transform: uppercase;
       letter-spacing: .5px;
@@ -216,15 +305,15 @@
       background: #222;
       border: 1px solid #333;
       color: #e0e0e0;
-      padding: .45rem .6rem;
+      padding: .4rem .55rem;
       border-radius: 6px;
-      font-size: .9rem;
+      font-size: .85rem;
       font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
-      width: 100px;
+      width: 90px;
     }
 
     .settings-field select {
-      width: 130px;
+      width: 110px;
       cursor: pointer;
     }
 
@@ -235,14 +324,14 @@
     }
 
     .lock-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       background: transparent;
       color: #4a9eff;
       border: 1px solid #333;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: .95rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -256,37 +345,31 @@
       background: rgba(74, 158, 255, .1);
     }
 
-    .lock-btn.unlocked {
-      color: #555;
-    }
+    .lock-btn.unlocked { color: #555; }
 
     .output-dimensions {
       display: flex;
       align-items: center;
-      gap: .3rem;
       align-self: flex-end;
       margin-bottom: 1px;
-      padding: .45rem .6rem;
+      padding: .4rem .6rem;
       background: #1a2e1a;
       border: 1px solid #2a3e2a;
       border-radius: 6px;
-      font-size: .8rem;
+      font-size: .78rem;
       font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
       color: #2ecc71;
     }
 
-    /* Canvas workspace */
+    /* Workspace */
     .workspace {
       position: relative;
-      background: #181818;
-      border: 1px solid #333;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 1rem;
+      background: #0a0a0a;
+      padding: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 300px;
+      min-height: 200px;
     }
 
     .workspace canvas {
@@ -295,7 +378,6 @@
       max-height: 500px;
     }
 
-    /* Crop overlay */
     .crop-container {
       position: relative;
       display: inline-block;
@@ -337,17 +419,24 @@
 
     .crop-size-label {
       position: absolute;
-      bottom: -24px;
+      bottom: -22px;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(0, 0, 0, .7);
       color: #4a9eff;
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: .7rem;
+      font-size: .68rem;
       font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
       white-space: nowrap;
       pointer-events: none;
+    }
+
+    .card-footer {
+      padding: .8rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+      background: #161616;
     }
 
     /* Info box */
@@ -362,8 +451,47 @@
       line-height: 1.6;
     }
 
-    .info-box strong {
-      color: #aaa;
+    .info-box strong { color: #aaa; }
+    .info-box ul { margin: .4rem 0 .4rem 1.2rem; }
+
+    /* Progress overlay */
+    .progress-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .progress-card {
+      background: #181818;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      min-width: 280px;
+      text-align: center;
+    }
+
+    .progress-card .progress-label {
+      color: #e0e0e0;
+      margin-bottom: .8rem;
+      font-size: .95rem;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #2a2a2a;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #4a9eff;
+      width: 0%;
+      transition: width .15s;
     }
 
     .hidden { display: none !important; }
@@ -380,23 +508,114 @@
       text-decoration: none;
     }
 
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
       .settings-row { flex-direction: column; align-items: stretch; }
       .settings-field input,
       .settings-field select { width: 100%; }
       .lock-btn { align-self: center; }
+      .name-input { flex: 1 1 100%; }
     }
   </style>
 </head>
 <body>
 
+<!-- Image card template (cloned per image) -->
+<template id="cardTemplate">
+  <div class="image-card">
+    <div class="card-header">
+      <input type="text" class="name-input" placeholder="Filename" spellcheck="false">
+      <div class="card-info"></div>
+      <div class="spacer"></div>
+      <div class="card-actions">
+        <button class="apply-all-btn" title="Apply this image's settings to every other image">Apply to all</button>
+        <button class="icon-btn danger card-remove" title="Remove">&times;</button>
+      </div>
+    </div>
+
+    <!-- Scale settings -->
+    <div class="settings-panel scale-panel">
+      <div class="settings-row">
+        <div class="settings-field">
+          <label>Width</label>
+          <input type="number" class="scale-width" min="1">
+        </div>
+        <button class="lock-btn" title="Lock aspect ratio">&#x1F512;</button>
+        <div class="settings-field">
+          <label>Height</label>
+          <input type="number" class="scale-height" min="1">
+        </div>
+        <div class="settings-field">
+          <label>Format</label>
+          <select class="scale-format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="settings-field scale-quality-field">
+          <label>Quality</label>
+          <input type="number" class="scale-quality" min="1" max="100" value="92">
+        </div>
+        <div class="spacer"></div>
+        <div class="output-dimensions scale-output-dims"></div>
+      </div>
+    </div>
+
+    <!-- Crop settings -->
+    <div class="settings-panel crop-panel hidden">
+      <div class="settings-row">
+        <div class="settings-field"><label>X</label><input type="number" class="crop-x" min="0" value="0"></div>
+        <div class="settings-field"><label>Y</label><input type="number" class="crop-y" min="0" value="0"></div>
+        <div class="settings-field"><label>Width</label><input type="number" class="crop-w" min="1"></div>
+        <div class="settings-field"><label>Height</label><input type="number" class="crop-h" min="1"></div>
+        <div class="settings-field">
+          <label>Format</label>
+          <select class="crop-format">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="settings-field crop-quality-field">
+          <label>Quality</label>
+          <input type="number" class="crop-quality" min="1" max="100" value="92">
+        </div>
+        <div class="spacer"></div>
+        <div class="output-dimensions crop-output-dims"></div>
+      </div>
+    </div>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <div class="crop-container">
+        <canvas></canvas>
+        <div class="crop-overlay hidden">
+          <div class="crop-box hidden">
+            <div class="crop-handle tl" data-handle="tl"></div>
+            <div class="crop-handle tr" data-handle="tr"></div>
+            <div class="crop-handle bl" data-handle="bl"></div>
+            <div class="crop-handle br" data-handle="br"></div>
+            <div class="crop-handle tm" data-handle="tm"></div>
+            <div class="crop-handle bm" data-handle="bm"></div>
+            <div class="crop-handle ml" data-handle="ml"></div>
+            <div class="crop-handle mr" data-handle="mr"></div>
+            <div class="crop-size-label"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button class="btn btn-success download-this">Download</button>
+    </div>
+  </div>
+</template>
+
 <header>
   <h1>Image Crop &amp; Resize</h1>
-  <p>Upload an image and resize it by scaling or cropping &mdash; entirely in your browser</p>
+  <p>Upload one or many images and resize or crop them &mdash; entirely in your browser</p>
 </header>
 
 <div class="container">
@@ -406,120 +625,43 @@
       <button id="modeScale" class="active">Scale</button>
       <button id="modeCrop">Crop</button>
     </div>
+    <button class="btn btn-secondary hidden" id="addMoreBtn">+ Add images</button>
     <div class="spacer"></div>
-    <button class="btn btn-success hidden" id="downloadBtn" disabled>Download</button>
+    <button class="btn btn-success hidden" id="downloadAllBtn" disabled>Download All</button>
     <button class="btn btn-danger hidden" id="resetBtn">Reset</button>
   </div>
 
   <!-- Upload -->
   <div id="uploadArea" class="upload-area">
     <div class="icon">&#x1F5BC;</div>
-    <div class="label">Drop an image here or click to upload</div>
-    <div class="sublabel">Supports JPG, PNG, GIF, WebP</div>
-    <input type="file" id="fileInput" accept="image/*" style="display:none">
+    <div class="label">Drop images here or click to upload</div>
+    <div class="sublabel">Select one or more &mdash; JPG, PNG, GIF, WebP</div>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
   </div>
 
-  <!-- Editor -->
-  <div id="editor" class="hidden">
-
-    <div id="infoBar" class="info-bar"></div>
-
-    <!-- Scale settings -->
-    <div id="scaleSettings" class="settings-panel">
-      <div class="settings-row">
-        <div class="settings-field">
-          <label>Width</label>
-          <input type="number" id="scaleWidth" min="1">
-        </div>
-        <button class="lock-btn" id="lockRatio" title="Lock aspect ratio">&#x1F512;</button>
-        <div class="settings-field">
-          <label>Height</label>
-          <input type="number" id="scaleHeight" min="1">
-        </div>
-        <div class="settings-field">
-          <label>Format</label>
-          <select id="outputFormat">
-            <option value="image/png">PNG</option>
-            <option value="image/jpeg">JPEG</option>
-            <option value="image/webp">WebP</option>
-          </select>
-        </div>
-        <div class="settings-field" id="qualityField" class="hidden">
-          <label>Quality</label>
-          <input type="number" id="outputQuality" min="1" max="100" value="92">
-        </div>
-        <div class="spacer"></div>
-        <div class="output-dimensions" id="outputDims"></div>
-      </div>
-    </div>
-
-    <!-- Crop settings -->
-    <div id="cropSettings" class="settings-panel hidden">
-      <div class="settings-row">
-        <div class="settings-field">
-          <label>X</label>
-          <input type="number" id="cropX" min="0" value="0">
-        </div>
-        <div class="settings-field">
-          <label>Y</label>
-          <input type="number" id="cropY" min="0" value="0">
-        </div>
-        <div class="settings-field">
-          <label>Width</label>
-          <input type="number" id="cropW" min="1">
-        </div>
-        <div class="settings-field">
-          <label>Height</label>
-          <input type="number" id="cropH" min="1">
-        </div>
-        <div class="settings-field">
-          <label>Format</label>
-          <select id="cropFormat">
-            <option value="image/png">PNG</option>
-            <option value="image/jpeg">JPEG</option>
-            <option value="image/webp">WebP</option>
-          </select>
-        </div>
-        <div class="settings-field" id="cropQualityField">
-          <label>Quality</label>
-          <input type="number" id="cropQuality" min="1" max="100" value="92">
-        </div>
-        <div class="spacer"></div>
-        <div class="output-dimensions" id="cropOutputDims"></div>
-      </div>
-    </div>
-
-    <!-- Workspace -->
-    <div class="workspace" id="workspace">
-      <div class="crop-container" id="cropContainer">
-        <canvas id="previewCanvas"></canvas>
-        <div class="crop-overlay hidden" id="cropOverlay">
-          <div class="crop-box hidden" id="cropBox">
-            <div class="crop-handle tl" data-handle="tl"></div>
-            <div class="crop-handle tr" data-handle="tr"></div>
-            <div class="crop-handle bl" data-handle="bl"></div>
-            <div class="crop-handle br" data-handle="br"></div>
-            <div class="crop-handle tm" data-handle="tm"></div>
-            <div class="crop-handle bm" data-handle="bm"></div>
-            <div class="crop-handle ml" data-handle="ml"></div>
-            <div class="crop-handle mr" data-handle="mr"></div>
-            <div class="crop-size-label" id="cropSizeLabel"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Image cards -->
+  <div id="cardList" class="card-list hidden"></div>
 
   <div class="info-box">
     <strong>How it works</strong><br>
-    Upload an image, then choose a mode:
+    Upload one or many images. Each image gets its own controls &mdash; rename it, set the output dimensions or crop region, and download it.
     <ul>
-      <li><strong>Scale</strong> &mdash; resize the entire image to new dimensions. Lock the aspect ratio to scale proportionally.</li>
-      <li><strong>Crop</strong> &mdash; drag a selection box on the image to cut out a region. Use the handles to adjust, or type exact values.</li>
+      <li><strong>Scale</strong> &mdash; resize an image to new dimensions. Lock the aspect ratio to scale proportionally.</li>
+      <li><strong>Crop</strong> &mdash; drag a selection box on the image to cut out a region.</li>
+      <li><strong>Apply to all</strong> &mdash; copy that image's current settings to every other image (scale uses the width and recomputes each height; crop uses the region as a percentage).</li>
+      <li><strong>Download All</strong> &mdash; export every image at once.</li>
     </ul>
     Everything runs in your browser &mdash; no files are uploaded to any server.
   </div>
 
+</div>
+
+<!-- Progress overlay (used during bulk download) -->
+<div id="progressOverlay" class="progress-overlay hidden">
+  <div class="progress-card">
+    <div class="progress-label" id="progressLabel">Preparing&hellip;</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
 </div>
 
 <footer>
@@ -529,63 +671,32 @@
 
 <script>
 (function () {
-  // Elements
+  // Top-level elements
   var uploadArea = document.getElementById('uploadArea');
   var fileInput = document.getElementById('fileInput');
-  var editor = document.getElementById('editor');
-  var infoBar = document.getElementById('infoBar');
-  var previewCanvas = document.getElementById('previewCanvas');
-  var ctx = previewCanvas.getContext('2d');
-  var workspace = document.getElementById('workspace');
-  var cropContainer = document.getElementById('cropContainer');
-
+  var cardList = document.getElementById('cardList');
   var modeScale = document.getElementById('modeScale');
   var modeCrop = document.getElementById('modeCrop');
-  var downloadBtn = document.getElementById('downloadBtn');
+  var addMoreBtn = document.getElementById('addMoreBtn');
+  var downloadAllBtn = document.getElementById('downloadAllBtn');
   var resetBtn = document.getElementById('resetBtn');
-
-  // Scale controls
-  var scaleSettings = document.getElementById('scaleSettings');
-  var scaleWidthInput = document.getElementById('scaleWidth');
-  var scaleHeightInput = document.getElementById('scaleHeight');
-  var lockRatioBtn = document.getElementById('lockRatio');
-  var outputFormat = document.getElementById('outputFormat');
-  var outputQuality = document.getElementById('outputQuality');
-  var qualityField = document.getElementById('qualityField');
-  var outputDims = document.getElementById('outputDims');
-
-  // Crop controls
-  var cropSettings = document.getElementById('cropSettings');
-  var cropXInput = document.getElementById('cropX');
-  var cropYInput = document.getElementById('cropY');
-  var cropWInput = document.getElementById('cropW');
-  var cropHInput = document.getElementById('cropH');
-  var cropFormat = document.getElementById('cropFormat');
-  var cropQualityEl = document.getElementById('cropQuality');
-  var cropQualityField = document.getElementById('cropQualityField');
-  var cropOutputDims = document.getElementById('cropOutputDims');
-  var cropOverlay = document.getElementById('cropOverlay');
-  var cropBox = document.getElementById('cropBox');
-  var cropSizeLabel = document.getElementById('cropSizeLabel');
+  var cardTemplate = document.getElementById('cardTemplate');
+  var progressOverlay = document.getElementById('progressOverlay');
+  var progressLabel = document.getElementById('progressLabel');
+  var progressFill = document.getElementById('progressFill');
 
   // State
-  var sourceImage = null;
-  var originalWidth = 0;
-  var originalHeight = 0;
-  var aspectRatio = 1;
-  var lockRatio = true;
-  var mode = 'scale'; // 'scale' or 'crop'
-  var displayScale = 1; // ratio of displayed pixels to actual pixels
-
-  // Crop state (in actual image coordinates)
-  var crop = { x: 0, y: 0, w: 0, h: 0 };
-  var dragging = null; // null | 'move' | handle name
+  var images = [];     // each: { name, img, originalWidth, originalHeight, aspectRatio, lockRatio, scale, crop, dom }
+  var mode = 'scale';
 
   // --- Upload ---
 
   uploadArea.addEventListener('click', function () { fileInput.click(); });
+  addMoreBtn.addEventListener('click', function () { fileInput.click(); });
+
   fileInput.addEventListener('change', function () {
-    if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+    if (fileInput.files && fileInput.files.length) loadFiles(fileInput.files);
+    fileInput.value = '';
   });
 
   uploadArea.addEventListener('dragover', function (e) {
@@ -598,64 +709,288 @@
   uploadArea.addEventListener('drop', function (e) {
     e.preventDefault();
     uploadArea.classList.remove('dragover');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      loadFile(e.dataTransfer.files[0]);
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      loadFiles(e.dataTransfer.files);
     }
   });
 
-  function loadFile(file) {
-    if (!file.type.startsWith('image/')) return;
+  // Allow drops onto the page once cards are visible
+  ['dragover', 'drop'].forEach(function (evt) {
+    document.addEventListener(evt, function (e) {
+      if (cardList.classList.contains('hidden')) return;
+      if (!e.dataTransfer || !e.dataTransfer.types) return;
+      if (Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') === -1) return;
+      e.preventDefault();
+      if (evt === 'drop' && e.dataTransfer.files && e.dataTransfer.files.length) {
+        loadFiles(e.dataTransfer.files);
+      }
+    });
+  });
 
-    var reader = new FileReader();
-    reader.onload = function (e) {
-      var img = new Image();
-      img.onload = function () {
-        sourceImage = img;
-        originalWidth = img.naturalWidth;
-        originalHeight = img.naturalHeight;
-        aspectRatio = originalWidth / originalHeight;
-        initEditor();
+  function loadFiles(fileList) {
+    var files = Array.prototype.filter.call(fileList, function (f) {
+      return f.type && f.type.indexOf('image/') === 0;
+    });
+    if (!files.length) return;
+
+    var firstLoad = images.length === 0;
+    if (firstLoad) showEditor();
+
+    files.forEach(function (file) {
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var image = makeImage(file.name, img);
+          images.push(image);
+          mountCard(image);
+          updateButtons();
+        };
+        img.src = e.target.result;
       };
-      img.src = e.target.result;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function makeImage(name, img) {
+    var w = img.naturalWidth;
+    var h = img.naturalHeight;
+    return {
+      name: name || 'image',
+      img: img,
+      originalWidth: w,
+      originalHeight: h,
+      aspectRatio: w / h,
+      lockRatio: true,
+      scale: { w: w, h: h, format: 'image/png', quality: 92 },
+      crop:  { x: 0, y: 0, w: w, h: h, format: 'image/png', quality: 92 },
+      displayScale: 1,
+      dom: null
     };
-    reader.readAsDataURL(file);
   }
 
-  // --- Editor init ---
-
-  function initEditor() {
+  function showEditor() {
     uploadArea.classList.add('hidden');
-    editor.classList.remove('hidden');
-    downloadBtn.classList.remove('hidden');
+    cardList.classList.remove('hidden');
+    addMoreBtn.classList.remove('hidden');
+    downloadAllBtn.classList.remove('hidden');
     resetBtn.classList.remove('hidden');
-    downloadBtn.disabled = false;
-
-    // Info bar
-    infoBar.innerHTML = '';
-    addInfoPill('Original', originalWidth + ' x ' + originalHeight);
-    addInfoPill('Ratio', aspectRatio.toFixed(3));
-
-    // Scale defaults
-    scaleWidthInput.value = originalWidth;
-    scaleHeightInput.value = originalHeight;
-
-    // Crop defaults
-    crop = { x: 0, y: 0, w: originalWidth, h: originalHeight };
-    syncCropInputs();
-
-    drawPreview();
-    updateOutputInfo();
-    setMode(mode);
   }
 
-  function addInfoPill(label, value) {
+  function updateButtons() {
+    var n = images.length;
+    downloadAllBtn.disabled = n === 0;
+    downloadAllBtn.textContent = n > 1 ? 'Download All (' + n + ')' : 'Download All';
+    // "Apply to all" only meaningful when there are 2+ images
+    var disable = n < 2;
+    document.querySelectorAll('.apply-all-btn').forEach(function (btn) {
+      btn.disabled = disable;
+    });
+  }
+
+  // --- Card creation ---
+
+  function mountCard(image) {
+    var card = cardTemplate.content.firstElementChild.cloneNode(true);
+    var $ = function (sel) { return card.querySelector(sel); };
+
+    var dom = {
+      card: card,
+      nameInput: $('.name-input'),
+      info: $('.card-info'),
+      applyAllBtn: $('.apply-all-btn'),
+      removeBtn: $('.card-remove'),
+
+      scalePanel: $('.scale-panel'),
+      scaleWidth: $('.scale-width'),
+      scaleHeight: $('.scale-height'),
+      lockBtn: $('.lock-btn'),
+      scaleFormat: $('.scale-format'),
+      scaleQuality: $('.scale-quality'),
+      scaleQualityField: $('.scale-quality-field'),
+      scaleOutputDims: $('.scale-output-dims'),
+
+      cropPanel: $('.crop-panel'),
+      cropX: $('.crop-x'),
+      cropY: $('.crop-y'),
+      cropW: $('.crop-w'),
+      cropH: $('.crop-h'),
+      cropFormat: $('.crop-format'),
+      cropQuality: $('.crop-quality'),
+      cropQualityField: $('.crop-quality-field'),
+      cropOutputDims: $('.crop-output-dims'),
+
+      workspace: $('.workspace'),
+      cropContainer: $('.crop-container'),
+      canvas: $('canvas'),
+      cropOverlay: $('.crop-overlay'),
+      cropBox: $('.crop-box'),
+      cropSizeLabel: $('.crop-size-label'),
+
+      downloadBtn: $('.download-this')
+    };
+    dom.ctx = dom.canvas.getContext('2d');
+    image.dom = dom;
+
+    // Hydrate from state
+    dom.nameInput.value = image.name;
+    dom.scaleWidth.value = image.scale.w;
+    dom.scaleHeight.value = image.scale.h;
+    dom.scaleFormat.value = image.scale.format;
+    dom.scaleQuality.value = image.scale.quality;
+    dom.scaleQualityField.classList.toggle('hidden', image.scale.format === 'image/png');
+    setLockUI(image);
+
+    dom.cropX.value = Math.round(image.crop.x);
+    dom.cropY.value = Math.round(image.crop.y);
+    dom.cropW.value = Math.round(image.crop.w);
+    dom.cropH.value = Math.round(image.crop.h);
+    dom.cropFormat.value = image.crop.format;
+    dom.cropQuality.value = image.crop.quality;
+    dom.cropQualityField.classList.toggle('hidden', image.crop.format === 'image/png');
+
+    addInfoPill(dom.info, 'Original', image.originalWidth + ' × ' + image.originalHeight);
+    addInfoPill(dom.info, 'Ratio', image.aspectRatio.toFixed(3));
+
+    wireCard(image);
+    applyMode(image);
+
+    cardList.appendChild(card);
+
+    // Defer drawing until the canvas is in the DOM (so workspace clientWidth is valid)
+    drawPreview(image);
+    updateOutputInfo(image);
+  }
+
+  function addInfoPill(container, label, value) {
     var pill = document.createElement('span');
     pill.className = 'info-pill';
-    pill.innerHTML = '<span class="pill-label">' + label + ':</span><span class="pill-value">' + value + '</span>';
-    infoBar.appendChild(pill);
+    pill.innerHTML = '<span class="pill-label">' + escapeHtml(label) + ':</span><span class="pill-value">' + escapeHtml(String(value)) + '</span>';
+    container.appendChild(pill);
   }
 
-  // --- Mode switching ---
+  function wireCard(image) {
+    var d = image.dom;
+
+    // Rename
+    d.nameInput.addEventListener('input', function () {
+      image.name = d.nameInput.value;
+    });
+
+    // Remove
+    d.removeBtn.addEventListener('click', function () {
+      removeImage(image);
+    });
+
+    // Apply to all
+    d.applyAllBtn.addEventListener('click', function () {
+      applyAll(image);
+    });
+
+    // Lock ratio
+    d.lockBtn.addEventListener('click', function () {
+      image.lockRatio = !image.lockRatio;
+      setLockUI(image);
+    });
+
+    // Scale inputs
+    d.scaleWidth.addEventListener('input', function () {
+      var w = parseInt(d.scaleWidth.value) || 1;
+      image.scale.w = w;
+      if (image.lockRatio) {
+        var h = Math.max(1, Math.round(w / image.aspectRatio));
+        d.scaleHeight.value = h;
+        image.scale.h = h;
+      }
+      updateOutputInfo(image);
+    });
+
+    d.scaleHeight.addEventListener('input', function () {
+      var h = parseInt(d.scaleHeight.value) || 1;
+      image.scale.h = h;
+      if (image.lockRatio) {
+        var w = Math.max(1, Math.round(h * image.aspectRatio));
+        d.scaleWidth.value = w;
+        image.scale.w = w;
+      }
+      updateOutputInfo(image);
+    });
+
+    d.scaleFormat.addEventListener('change', function () {
+      image.scale.format = d.scaleFormat.value;
+      d.scaleQualityField.classList.toggle('hidden', d.scaleFormat.value === 'image/png');
+    });
+
+    d.scaleQuality.addEventListener('input', function () {
+      image.scale.quality = clamp(parseInt(d.scaleQuality.value) || 92, 1, 100);
+    });
+
+    // Crop inputs
+    d.cropX.addEventListener('input', function () { updateCropFromInputs(image); });
+    d.cropY.addEventListener('input', function () { updateCropFromInputs(image); });
+    d.cropW.addEventListener('input', function () { updateCropFromInputs(image); });
+    d.cropH.addEventListener('input', function () { updateCropFromInputs(image); });
+
+    d.cropFormat.addEventListener('change', function () {
+      image.crop.format = d.cropFormat.value;
+      d.cropQualityField.classList.toggle('hidden', d.cropFormat.value === 'image/png');
+    });
+
+    d.cropQuality.addEventListener('input', function () {
+      image.crop.quality = clamp(parseInt(d.cropQuality.value) || 92, 1, 100);
+    });
+
+    // Crop dragging
+    d.cropOverlay.addEventListener('mousedown', function (e) {
+      onCropMouseDown(e, image);
+    });
+
+    // Per-image download
+    d.downloadBtn.addEventListener('click', function () {
+      renderImageToBlob(image).then(function (r) {
+        downloadBlob(r.blob, r.name);
+      });
+    });
+  }
+
+  function setLockUI(image) {
+    image.dom.lockBtn.innerHTML = image.lockRatio ? '&#x1F512;' : '&#x1F513;';
+    image.dom.lockBtn.classList.toggle('unlocked', !image.lockRatio);
+  }
+
+  function updateCropFromInputs(image) {
+    var d = image.dom;
+    image.crop.x = clamp(parseInt(d.cropX.value) || 0, 0, image.originalWidth - 1);
+    image.crop.y = clamp(parseInt(d.cropY.value) || 0, 0, image.originalHeight - 1);
+    image.crop.w = clamp(parseInt(d.cropW.value) || 1, 1, image.originalWidth - image.crop.x);
+    image.crop.h = clamp(parseInt(d.cropH.value) || 1, 1, image.originalHeight - image.crop.y);
+    updateCropBox(image);
+    updateOutputInfo(image);
+  }
+
+  function syncCropInputs(image) {
+    var d = image.dom;
+    d.cropX.value = Math.round(image.crop.x);
+    d.cropY.value = Math.round(image.crop.y);
+    d.cropW.value = Math.round(image.crop.w);
+    d.cropH.value = Math.round(image.crop.h);
+  }
+
+  // --- Removal ---
+
+  function removeImage(image) {
+    var i = images.indexOf(image);
+    if (i === -1) return;
+    images.splice(i, 1);
+    image.dom.card.remove();
+    if (images.length === 0) {
+      reset();
+    } else {
+      updateButtons();
+    }
+  }
+
+  // --- Mode switching (global) ---
 
   modeScale.addEventListener('click', function () { setMode('scale'); });
   modeCrop.addEventListener('click', function () { setMode('crop'); });
@@ -664,277 +999,403 @@
     mode = m;
     modeScale.classList.toggle('active', mode === 'scale');
     modeCrop.classList.toggle('active', mode === 'crop');
+    images.forEach(applyMode);
+  }
+
+  function applyMode(image) {
+    var d = image.dom;
+    if (mode === 'scale') {
+      d.scalePanel.classList.remove('hidden');
+      d.cropPanel.classList.add('hidden');
+      d.cropOverlay.classList.add('hidden');
+    } else {
+      d.scalePanel.classList.add('hidden');
+      d.cropPanel.classList.remove('hidden');
+      d.cropOverlay.classList.remove('hidden');
+      d.cropBox.classList.remove('hidden');
+      updateCropBox(image);
+    }
+    updateOutputInfo(image);
+  }
+
+  // --- Apply to all ---
+
+  function applyAll(source) {
+    if (images.length < 2) return;
 
     if (mode === 'scale') {
-      scaleSettings.classList.remove('hidden');
-      cropSettings.classList.add('hidden');
-      cropOverlay.classList.add('hidden');
+      var sourceLocked = source.lockRatio;
+      var targetW = source.scale.w;
+      var targetH = source.scale.h;
+      var format = source.scale.format;
+      var quality = source.scale.quality;
+
+      images.forEach(function (other) {
+        other.scale.format = format;
+        other.scale.quality = quality;
+        other.lockRatio = sourceLocked;
+        if (sourceLocked) {
+          other.scale.w = targetW;
+          other.scale.h = Math.max(1, Math.round(targetW / other.aspectRatio));
+        } else {
+          other.scale.w = targetW;
+          other.scale.h = targetH;
+        }
+        rehydrateScale(other);
+      });
     } else {
-      scaleSettings.classList.add('hidden');
-      cropSettings.classList.remove('hidden');
-      cropOverlay.classList.remove('hidden');
-      cropBox.classList.remove('hidden');
-      updateCropBox();
+      var pX = source.crop.x / source.originalWidth;
+      var pY = source.crop.y / source.originalHeight;
+      var pW = source.crop.w / source.originalWidth;
+      var pH = source.crop.h / source.originalHeight;
+      var cFormat = source.crop.format;
+      var cQuality = source.crop.quality;
+
+      images.forEach(function (other) {
+        var nx = clamp(Math.round(pX * other.originalWidth), 0, other.originalWidth - 1);
+        var ny = clamp(Math.round(pY * other.originalHeight), 0, other.originalHeight - 1);
+        var nw = clamp(Math.round(pW * other.originalWidth), 1, other.originalWidth - nx);
+        var nh = clamp(Math.round(pH * other.originalHeight), 1, other.originalHeight - ny);
+        other.crop.x = nx;
+        other.crop.y = ny;
+        other.crop.w = nw;
+        other.crop.h = nh;
+        other.crop.format = cFormat;
+        other.crop.quality = cQuality;
+        rehydrateCrop(other);
+      });
     }
-    updateOutputInfo();
+
+    flashButton(source.dom.applyAllBtn, 'Applied!');
   }
 
-  // --- Scale controls ---
-
-  lockRatioBtn.addEventListener('click', function () {
-    lockRatio = !lockRatio;
-    lockRatioBtn.innerHTML = lockRatio ? '&#x1F512;' : '&#x1F513;';
-    lockRatioBtn.classList.toggle('unlocked', !lockRatio);
-  });
-
-  scaleWidthInput.addEventListener('input', function () {
-    var w = parseInt(scaleWidthInput.value) || 1;
-    if (lockRatio) {
-      scaleHeightInput.value = Math.round(w / aspectRatio);
-    }
-    updateOutputInfo();
-  });
-
-  scaleHeightInput.addEventListener('input', function () {
-    var h = parseInt(scaleHeightInput.value) || 1;
-    if (lockRatio) {
-      scaleWidthInput.value = Math.round(h * aspectRatio);
-    }
-    updateOutputInfo();
-  });
-
-  outputFormat.addEventListener('change', function () {
-    qualityField.classList.toggle('hidden', outputFormat.value === 'image/png');
-  });
-
-  // --- Crop controls ---
-
-  cropXInput.addEventListener('input', function () { updateCropFromInputs(); });
-  cropYInput.addEventListener('input', function () { updateCropFromInputs(); });
-  cropWInput.addEventListener('input', function () { updateCropFromInputs(); });
-  cropHInput.addEventListener('input', function () { updateCropFromInputs(); });
-
-  cropFormat.addEventListener('change', function () {
-    cropQualityField.classList.toggle('hidden', cropFormat.value === 'image/png');
-  });
-
-  function updateCropFromInputs() {
-    crop.x = clamp(parseInt(cropXInput.value) || 0, 0, originalWidth - 1);
-    crop.y = clamp(parseInt(cropYInput.value) || 0, 0, originalHeight - 1);
-    crop.w = clamp(parseInt(cropWInput.value) || 1, 1, originalWidth - crop.x);
-    crop.h = clamp(parseInt(cropHInput.value) || 1, 1, originalHeight - crop.y);
-    updateCropBox();
-    updateOutputInfo();
+  function rehydrateScale(image) {
+    var d = image.dom;
+    d.scaleWidth.value = image.scale.w;
+    d.scaleHeight.value = image.scale.h;
+    d.scaleFormat.value = image.scale.format;
+    d.scaleQuality.value = image.scale.quality;
+    d.scaleQualityField.classList.toggle('hidden', image.scale.format === 'image/png');
+    setLockUI(image);
+    updateOutputInfo(image);
   }
 
-  function syncCropInputs() {
-    cropXInput.value = Math.round(crop.x);
-    cropYInput.value = Math.round(crop.y);
-    cropWInput.value = Math.round(crop.w);
-    cropHInput.value = Math.round(crop.h);
+  function rehydrateCrop(image) {
+    var d = image.dom;
+    d.cropX.value = Math.round(image.crop.x);
+    d.cropY.value = Math.round(image.crop.y);
+    d.cropW.value = Math.round(image.crop.w);
+    d.cropH.value = Math.round(image.crop.h);
+    d.cropFormat.value = image.crop.format;
+    d.cropQuality.value = image.crop.quality;
+    d.cropQualityField.classList.toggle('hidden', image.crop.format === 'image/png');
+    updateCropBox(image);
+    updateOutputInfo(image);
+  }
+
+  function flashButton(btn, text) {
+    var original = btn.textContent;
+    btn.textContent = text;
+    btn.disabled = true;
+    setTimeout(function () {
+      btn.textContent = original;
+      // Re-enable depends on number of images
+      if (images.length >= 2) btn.disabled = false;
+    }, 900);
   }
 
   // --- Preview drawing ---
 
-  function drawPreview() {
-    if (!sourceImage) return;
-
-    var maxW = workspace.clientWidth - 2;
+  function drawPreview(image) {
+    var d = image.dom;
+    var maxW = d.workspace.clientWidth - 32; // padding
+    if (maxW <= 0) maxW = 800;
     var maxH = 500;
-    displayScale = Math.min(1, maxW / originalWidth, maxH / originalHeight);
 
-    var dw = Math.round(originalWidth * displayScale);
-    var dh = Math.round(originalHeight * displayScale);
+    image.displayScale = Math.min(1, maxW / image.originalWidth, maxH / image.originalHeight);
 
-    previewCanvas.width = dw;
-    previewCanvas.height = dh;
-    ctx.drawImage(sourceImage, 0, 0, dw, dh);
+    var dw = Math.round(image.originalWidth * image.displayScale);
+    var dh = Math.round(image.originalHeight * image.displayScale);
 
-    cropContainer.style.width = dw + 'px';
-    cropContainer.style.height = dh + 'px';
+    d.canvas.width = dw;
+    d.canvas.height = dh;
+    d.ctx.drawImage(image.img, 0, 0, dw, dh);
 
-    if (mode === 'crop') updateCropBox();
+    d.cropContainer.style.width = dw + 'px';
+    d.cropContainer.style.height = dh + 'px';
+
+    if (mode === 'crop') updateCropBox(image);
   }
 
   // --- Crop box rendering ---
 
-  function updateCropBox() {
-    var bx = crop.x * displayScale;
-    var by = crop.y * displayScale;
-    var bw = crop.w * displayScale;
-    var bh = crop.h * displayScale;
-
-    cropBox.style.left = bx + 'px';
-    cropBox.style.top = by + 'px';
-    cropBox.style.width = bw + 'px';
-    cropBox.style.height = bh + 'px';
-
-    cropSizeLabel.textContent = Math.round(crop.w) + ' x ' + Math.round(crop.h);
-    updateOutputInfo();
+  function updateCropBox(image) {
+    var d = image.dom;
+    var s = image.displayScale;
+    d.cropBox.style.left = (image.crop.x * s) + 'px';
+    d.cropBox.style.top = (image.crop.y * s) + 'px';
+    d.cropBox.style.width = (image.crop.w * s) + 'px';
+    d.cropBox.style.height = (image.crop.h * s) + 'px';
+    d.cropSizeLabel.textContent = Math.round(image.crop.w) + ' × ' + Math.round(image.crop.h);
   }
 
   // --- Crop interaction ---
 
+  var dragImage = null;
+  var dragging = null;
   var dragStart = { mx: 0, my: 0, cx: 0, cy: 0, cw: 0, ch: 0 };
 
-  cropOverlay.addEventListener('mousedown', function (e) {
+  function onCropMouseDown(e, image) {
     e.preventDefault();
+    var d = image.dom;
     var target = e.target;
 
     if (target.classList.contains('crop-handle')) {
       dragging = target.getAttribute('data-handle');
-    } else if (target === cropBox || cropBox.contains(target)) {
+    } else if (target === d.cropBox || d.cropBox.contains(target)) {
       dragging = 'move';
     } else {
-      // Start new crop
-      var rect = cropOverlay.getBoundingClientRect();
+      var rect = d.cropOverlay.getBoundingClientRect();
       var mx = e.clientX - rect.left;
       var my = e.clientY - rect.top;
-      crop.x = mx / displayScale;
-      crop.y = my / displayScale;
-      crop.w = 1;
-      crop.h = 1;
-      cropBox.classList.remove('hidden');
+      image.crop.x = mx / image.displayScale;
+      image.crop.y = my / image.displayScale;
+      image.crop.w = 1;
+      image.crop.h = 1;
+      d.cropBox.classList.remove('hidden');
       dragging = 'br';
     }
 
+    dragImage = image;
     dragStart.mx = e.clientX;
     dragStart.my = e.clientY;
-    dragStart.cx = crop.x;
-    dragStart.cy = crop.y;
-    dragStart.cw = crop.w;
-    dragStart.ch = crop.h;
+    dragStart.cx = image.crop.x;
+    dragStart.cy = image.crop.y;
+    dragStart.cw = image.crop.w;
+    dragStart.ch = image.crop.h;
 
     document.addEventListener('mousemove', onDragMove);
     document.addEventListener('mouseup', onDragEnd);
-  });
+  }
 
   function onDragMove(e) {
-    if (!dragging) return;
+    if (!dragging || !dragImage) return;
+    var image = dragImage;
 
-    var dx = (e.clientX - dragStart.mx) / displayScale;
-    var dy = (e.clientY - dragStart.my) / displayScale;
+    var dx = (e.clientX - dragStart.mx) / image.displayScale;
+    var dy = (e.clientY - dragStart.my) / image.displayScale;
 
     if (dragging === 'move') {
-      crop.x = clamp(dragStart.cx + dx, 0, originalWidth - crop.w);
-      crop.y = clamp(dragStart.cy + dy, 0, originalHeight - crop.h);
+      image.crop.x = clamp(dragStart.cx + dx, 0, image.originalWidth - image.crop.w);
+      image.crop.y = clamp(dragStart.cy + dy, 0, image.originalHeight - image.crop.h);
     } else {
       var nx = dragStart.cx;
       var ny = dragStart.cy;
       var nw = dragStart.cw;
       var nh = dragStart.ch;
 
-      if (dragging.includes('r')) nw = Math.max(1, dragStart.cw + dx);
-      if (dragging.includes('l')) { nx = dragStart.cx + dx; nw = dragStart.cw - dx; }
-      if (dragging.includes('b')) nh = Math.max(1, dragStart.ch + dy);
-      if (dragging.includes('t')) { ny = dragStart.cy + dy; nh = dragStart.ch - dy; }
+      if (dragging.indexOf('r') !== -1) nw = Math.max(1, dragStart.cw + dx);
+      if (dragging.indexOf('l') !== -1) { nx = dragStart.cx + dx; nw = dragStart.cw - dx; }
+      if (dragging.indexOf('b') !== -1) nh = Math.max(1, dragStart.ch + dy);
+      if (dragging.indexOf('t') !== -1) { ny = dragStart.cy + dy; nh = dragStart.ch - dy; }
 
-      // Prevent negative sizes
-      if (nw < 1) { nw = 1; }
-      if (nh < 1) { nh = 1; }
+      if (nw < 1) nw = 1;
+      if (nh < 1) nh = 1;
 
-      // Clamp within image
-      nx = clamp(nx, 0, originalWidth - 1);
-      ny = clamp(ny, 0, originalHeight - 1);
-      nw = clamp(nw, 1, originalWidth - nx);
-      nh = clamp(nh, 1, originalHeight - ny);
+      nx = clamp(nx, 0, image.originalWidth - 1);
+      ny = clamp(ny, 0, image.originalHeight - 1);
+      nw = clamp(nw, 1, image.originalWidth - nx);
+      nh = clamp(nh, 1, image.originalHeight - ny);
 
-      crop.x = nx;
-      crop.y = ny;
-      crop.w = nw;
-      crop.h = nh;
+      image.crop.x = nx;
+      image.crop.y = ny;
+      image.crop.w = nw;
+      image.crop.h = nh;
     }
 
-    syncCropInputs();
-    updateCropBox();
+    syncCropInputs(image);
+    updateCropBox(image);
+    updateOutputInfo(image);
   }
 
   function onDragEnd() {
     dragging = null;
+    dragImage = null;
     document.removeEventListener('mousemove', onDragMove);
     document.removeEventListener('mouseup', onDragEnd);
   }
 
   // --- Output info ---
 
-  function updateOutputInfo() {
+  function updateOutputInfo(image) {
+    var d = image.dom;
     if (mode === 'scale') {
-      var w = parseInt(scaleWidthInput.value) || 0;
-      var h = parseInt(scaleHeightInput.value) || 0;
-      outputDims.textContent = w + ' x ' + h;
+      d.scaleOutputDims.textContent = image.scale.w + ' × ' + image.scale.h;
     } else {
-      cropOutputDims.textContent = Math.round(crop.w) + ' x ' + Math.round(crop.h);
+      d.cropOutputDims.textContent = Math.round(image.crop.w) + ' × ' + Math.round(image.crop.h);
     }
   }
 
-  // --- Download ---
+  // --- Render & download ---
 
-  downloadBtn.addEventListener('click', function () {
-    if (!sourceImage) return;
+  function renderImageToBlob(image) {
+    return new Promise(function (resolve) {
+      var canvas = document.createElement('canvas');
+      var c = canvas.getContext('2d');
+      var fmt, quality;
 
-    var outCanvas = document.createElement('canvas');
-    var outCtx = outCanvas.getContext('2d');
-    var fmt, quality;
+      if (mode === 'scale') {
+        var w = Math.max(1, image.scale.w | 0);
+        var h = Math.max(1, image.scale.h | 0);
+        canvas.width = w;
+        canvas.height = h;
+        c.drawImage(image.img, 0, 0, w, h);
+        fmt = image.scale.format;
+        quality = image.scale.quality / 100;
+      } else {
+        var cx = Math.round(image.crop.x);
+        var cy = Math.round(image.crop.y);
+        var cw = Math.max(1, Math.round(image.crop.w));
+        var ch = Math.max(1, Math.round(image.crop.h));
+        canvas.width = cw;
+        canvas.height = ch;
+        c.drawImage(image.img, cx, cy, cw, ch, 0, 0, cw, ch);
+        fmt = image.crop.format;
+        quality = image.crop.quality / 100;
+      }
 
-    if (mode === 'scale') {
-      var w = parseInt(scaleWidthInput.value) || originalWidth;
-      var h = parseInt(scaleHeightInput.value) || originalHeight;
-      outCanvas.width = w;
-      outCanvas.height = h;
-      outCtx.drawImage(sourceImage, 0, 0, w, h);
-      fmt = outputFormat.value;
-      quality = parseInt(outputQuality.value) / 100;
-    } else {
-      var cx = Math.round(crop.x);
-      var cy = Math.round(crop.y);
-      var cw = Math.round(crop.w);
-      var ch = Math.round(crop.h);
-      outCanvas.width = cw;
-      outCanvas.height = ch;
-      outCtx.drawImage(sourceImage, cx, cy, cw, ch, 0, 0, cw, ch);
-      fmt = cropFormat.value;
-      quality = parseInt(cropQualityEl.value) / 100;
-    }
+      quality = clamp(quality, 0.01, 1);
 
-    quality = clamp(quality, 0.01, 1);
+      var done = function (blob) {
+        resolve({ blob: blob, name: outputName(image.name, fmt) });
+      };
 
-    var dataURL = fmt === 'image/png'
-      ? outCanvas.toDataURL(fmt)
-      : outCanvas.toDataURL(fmt, quality);
+      if (canvas.toBlob) {
+        if (fmt === 'image/png') canvas.toBlob(done, fmt);
+        else canvas.toBlob(done, fmt, quality);
+      } else {
+        var url = fmt === 'image/png'
+          ? canvas.toDataURL(fmt)
+          : canvas.toDataURL(fmt, quality);
+        done(dataURLToBlob(url));
+      }
+    });
+  }
 
+  function outputName(rawName, fmt) {
     var ext = fmt.split('/')[1];
     if (ext === 'jpeg') ext = 'jpg';
+    var name = (rawName || 'image').trim() || 'image';
+    // Strip an existing extension if present (e.g., .jpg, .png)
+    var base = name.replace(/\.[^.\/\\]+$/, '');
+    if (!base) base = name;
+    return base + '.' + ext;
+  }
 
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = dataURL;
-    a.download = 'resized.' + ext;
+    a.href = url;
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function dataURLToBlob(dataURL) {
+    var parts = dataURL.split(',');
+    var mime = parts[0].match(/:(.*?);/)[1];
+    var binary = atob(parts[1]);
+    var arr = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) arr[i] = binary.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  downloadAllBtn.addEventListener('click', function () {
+    if (!images.length) return;
+    if (images.length === 1) {
+      renderImageToBlob(images[0]).then(function (r) {
+        downloadBlob(r.blob, r.name);
+      });
+      return;
+    }
+    bulkDownload();
   });
+
+  function bulkDownload() {
+    showProgress(0, images.length);
+    var i = 0;
+
+    function next() {
+      if (i >= images.length) {
+        hideProgress();
+        return;
+      }
+      var image = images[i];
+      progressLabel.textContent = 'Exporting ' + (i + 1) + ' of ' + images.length + ': ' + truncate(image.name, 40);
+      renderImageToBlob(image).then(function (r) {
+        downloadBlob(r.blob, r.name);
+        i++;
+        progressFill.style.width = ((i / images.length) * 100) + '%';
+        setTimeout(next, 250);
+      });
+    }
+
+    next();
+  }
+
+  function showProgress(done, total) {
+    progressOverlay.classList.remove('hidden');
+    progressLabel.textContent = 'Preparing ' + total + ' images';
+    progressFill.style.width = ((done / total) * 100) + '%';
+  }
+
+  function hideProgress() {
+    progressOverlay.classList.add('hidden');
+    progressFill.style.width = '0%';
+  }
 
   // --- Reset ---
 
-  resetBtn.addEventListener('click', function () {
-    sourceImage = null;
-    editor.classList.add('hidden');
-    downloadBtn.classList.add('hidden');
+  resetBtn.addEventListener('click', reset);
+
+  function reset() {
+    images = [];
+    cardList.innerHTML = '';
+    cardList.classList.add('hidden');
+    addMoreBtn.classList.add('hidden');
+    downloadAllBtn.classList.add('hidden');
     resetBtn.classList.add('hidden');
     uploadArea.classList.remove('hidden');
     fileInput.value = '';
-    cropBox.classList.add('hidden');
-  });
+  }
 
-  // --- Resize observer ---
+  // --- Window resize: redraw all canvases ---
 
+  var resizeTimer = null;
   window.addEventListener('resize', function () {
-    if (sourceImage) drawPreview();
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      images.forEach(drawPreview);
+    }, 100);
   });
 
   // --- Utility ---
 
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
+  }
+
+  function truncate(s, n) {
+    if (!s) return '';
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 })();
 </script>
